@@ -8,9 +8,9 @@ const rows=parseCSV(csv);const seo={};for(const r of rows)seo[r.slug]=r;
 const SVC={'svc-roof':'roofing-services','svc-siding':'siding-services','svc-win':'window-services','svc-gutter':'gutters-service','svc-door':'door-services','svc-tool':'exterior-work'};
 const alias={'doylestown-borough-pa':'doylestown-pa','rosemont-montgomery-pa':'rosemont-pa','chadds-ford-chester-pa':'chadds-ford-pa'};
 const REDIRECTS=[['/doylestown-borough-pa/','/doylestown-pa/'],['/rosemont-montgomery-pa/','/rosemont-pa/'],['/rosemont-delaware-pa/','/rosemont-pa/'],['/chadds-ford-chester-pa/','/chadds-ford-pa/'],['/chadds-ford-delaware-pa/','/chadds-ford-pa/'],['/telford-borough-pa/','/telford-pa/']];
-const urlFor=h=>{if(!h||h==='home')return '/';if(SVC[h])return '/'+SVC[h]+'/';if(h==='blog')return '/blog/';if(h.startsWith('blog-'))return '/blog/'+h.slice(5)+'/';return '/'+(alias[h]||h)+'/';};
+const urlFor=h=>{if(!h||h==='home')return '/';if(SVC[h])return '/'+SVC[h]+'/';if(h==='blog')return '/blog/';if(h.startsWith('blog-'))return '/blog/'+h.slice(5)+'/';if(h.startsWith('permit-'))return '/roof-permits/'+h.slice(7)+'/';return '/'+(alias[h]||h)+'/';};
 (async()=>{const b=await chromium.launch();const p=await b.newPage();await p.goto(SRC);await p.waitForTimeout(300);
-const meta=await p.evaluate(()=>({IM:JSON.parse(document.getElementById('imgs').textContent),css:[...document.querySelectorAll('style')].map(s=>s.textContent).join('\n'),D:JSON.parse(document.getElementById('data').textContent),B:JSON.parse(document.getElementById('blog').textContent)}));
+const meta=await p.evaluate(()=>({IM:JSON.parse(document.getElementById('imgs').textContent),css:[...document.querySelectorAll('style')].map(s=>s.textContent).join('\n'),D:JSON.parse(document.getElementById('data').textContent),B:JSON.parse(document.getElementById('blog').textContent),LK:Object.keys(LOCAL).filter(k=>byTown[k]),LO:Object.fromEntries(Object.entries(LOCAL).map(([k,v])=>[k,[v.o,v.d||'November 2026']]))}));
 fs.mkdirSync(OUT+'/assets',{recursive:true});
 const imgMap={};for(const [k,v] of Object.entries(meta.IM)){const e=v.startsWith('data:image/png')?'png':'webp';fs.writeFileSync(`${OUT}/assets/${k}.${e}`,Buffer.from(v.split(',')[1],'base64'));imgMap[v]=`/assets/${k}.${e}`;}
 let css=meta.css;for(const [v,f] of Object.entries(imgMap))css=css.split(v).join(f);
@@ -65,7 +65,7 @@ ORG.sameAs=['https://www.google.com/maps/place/?q=place_id:ChIJPx7fFTypxokRbVy0d
  for(const d of ORG.department||[]){for(const k in LOC)if(d.name.endsWith(' - '+k)){const [s,areas]=LOC[k];d['@id']=BASE+'/'+s+'/#location';d.url=BASE+'/'+s+'/';d.branchOf={"@id":BASE+'/#org'};d.areaServed=areas.map(n=>({"@type":"AdministrativeArea","name":n}));d.image=BASE+'/assets/hero.webp';d.priceRange='$$';}}}
 const LOCPAGE={'bala-cynwyd-pa':'bala-cynwyd-pa','doylestown-borough-pa':'doylestown-pa','huntingdon-valley-pa':'huntingdon-valley-pa','philadelphia-pa':'philadelphia-pa','sewell-nj':'sewell-nj'};
 const _crypto=require('crypto');const _vh={};const VER=h=>h.replace(/(["(])\/assets\/([a-z0-9\-\/.]+\.(?:css|js|webp|png|woff2))(?=[")])/g,(m,q,f)=>{if(!_vh[f]){try{_vh[f]=_crypto.createHash('md5').update(fs.readFileSync(OUT+'/assets/'+f)).digest('hex').slice(0,8)}catch(_){_vh[f]=''}}return q+'/assets/'+f+(_vh[f]?'?v='+_vh[f]:'')});
-const routes=['home','about-us','blog','faq','homeowner-resources','roof-permits','review','roof-replacement','roof-repair','emergency-roof-repair','flat-roof-repair','slate-roof-repair','roof-inspection','privacy-policy',...Object.keys(SVC),...meta.B.map(x=>'blog-'+x.s),...meta.D.map(c=>c.s),...meta.D.flatMap(c=>c.t.map(t=>t.s)).filter(x=>KEEPT.includes(x))];
+const routes=['home','about-us','blog','faq','homeowner-resources','roof-permits','review','roof-replacement','roof-repair','emergency-roof-repair','flat-roof-repair','slate-roof-repair','roof-inspection','privacy-policy',...Object.keys(SVC),...meta.B.map(x=>'blog-'+x.s),...meta.D.map(c=>c.s),...meta.D.flatMap(c=>c.t.map(t=>t.s)).filter(x=>KEEPT.includes(x)),...meta.LK.filter(x=>KEEPT.includes(x)).map(x=>'permit-'+x)];
 const sitemap=[];let n=0;
 for(const h of routes){
  await p.evaluate(x=>{location.hash=x;},h);await p.waitForTimeout(15);
@@ -80,6 +80,7 @@ for(const h of routes){
  let desc=s?s.meta_description:(h==='home'?'Roof replacement, roof repair, siding, gutters and windows from 5 local offices: Philadelphia, Bala Cynwyd, Doylestown, Huntingdon Valley and Sewell, NJ.':(r.h1+'. EcoGreen Roofing And Exteriors, licensed and insured roofing and exterior contractor with 25+ years of experience. Free estimates.').slice(0,160));
  if(h.startsWith('blog-')){const bp=meta.B.find(x=>'blog-'+x.s===h);desc=bp.x;}
  if(PG[h]){title=PG[h][0];desc=PG[h][1];}
+ if(h.startsWith('permit-')){const k=h.slice(7),tn=meta.D.flatMap(c=>c.t).find(t=>t.s===k).n,[o,d]=meta.LO[k];title=[`Roof Permits in ${tn} | EcoGreen`,`Roof Permits in ${tn}`,`Roof Permit Rules: ${tn}`].find(x=>x.length<=60)||`Roof Permits in ${tn}`.slice(0,60);desc=[`Do you need a roof permit in ${tn}? What ${o} requires for roof work, office contacts and official sources, checked ${d}.`,`Do you need a roof permit in ${tn}? Local rules, office contacts and official sources, checked ${d}.`,`Roof permit rules in ${tn}: local requirements and official sources, checked ${d}.`].find(x=>x.length>=70&&x.length<=158)||desc;}
  if(h==='home')title='Roofing Contractor in Philadelphia, PA, NJ & DE | EcoGreen';
  if(title.length>60)title=title.replace(' | EcoGreen Roofing And Exteriors',' | EcoGreen');if(title.length>60)title=title.replace(' | EcoGreen','');
  const g=[ORG,{"@type":"WebSite","@id":BASE+'/#website',"url":BASE+'/',"name":"EcoGreen Roofing And Exteriors","publisher":{"@id":BASE+'/#org'}}];
