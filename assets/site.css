@@ -196,7 +196,7 @@ footer a{color:#fff;text-decoration:none}footer .mapico{width:15px;height:15px;s
 .counties a b{display:block;color:var(--ink);font-size:20px}.counties a span{color:var(--muted);font-size:15px}
 .counties a:hover,.counties a:focus-visible{border-color:var(--lime)}
 .draft{display:inline-block;background:#FEF3C7;color:#92400E;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
-footer{background:var(--navy);color:#cbd5e1}
+footer .wrap.findus{display:flex;grid-template-columns:none;flex-wrap:wrap;align-items:center;gap:14px;padding-block:8px 32px}footer .findus>span{color:#cbd5e1;font-weight:600;font-size:15px;margin-right:6px}a.badge{display:inline-flex;align-items:center;gap:12px;background:#fff;border-radius:10px;padding:10px 18px 10px 14px;box-shadow:0 2px 8px rgba(0,0,0,.25);text-decoration:none;transition:transform .15s,box-shadow .15s}a.badge:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.3);text-decoration:none}a.badge svg{width:30px;height:30px;flex:none}a.badge small{display:block;font-size:11px;color:#64748b;line-height:1.2;letter-spacing:.02em}a.badge b{display:block;font-size:17px;color:#1f2937;line-height:1.2}.hero .findus-hero{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}footer{background:var(--navy);color:#cbd5e1}
 footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;padding-block:40px;font-size:15px}
 footer b{color:#fff;display:block;margin-bottom:6px;font-size:16px}
 .trust{margin:-4px 0 0;color:#f3f4f6;font-size:13px;font-weight:500;text-align:center}
