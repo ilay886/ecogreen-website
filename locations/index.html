@@ -92,6 +92,54 @@ a{color:inherit}
 .foot{color:var(--soft);font-size:13px;padding:0 0 32px;margin:0}
 .foot a{font-weight:700}
 </style>
+<style>
+.rv{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:8px 0 14px}
+.rv h2{margin:0 0 6px;font-size:24px;line-height:1.1;font-weight:800}
+.rv>p{margin:0 0 14px;color:var(--soft)}
+.rv form{display:grid;gap:12px}
+@media(min-width:720px){.rv form{grid-template-columns:repeat(2,minmax(0,1fr))}.rv .full{grid-column:1/-1}}
+.rv label{display:grid;gap:4px;font-weight:700;font-size:15px}
+.rv input,.rv select,.rv textarea{font:inherit;font-size:16px;font-weight:400;min-height:48px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.rv textarea{min-height:80px;resize:vertical}
+.rv input:focus-visible,.rv select:focus-visible,.rv textarea:focus-visible{outline:3px solid var(--leaf);outline-offset:1px}
+.drop{border:2px dashed var(--green);border-radius:12px;padding:16px;text-align:center;cursor:pointer;display:grid;gap:8px;justify-items:center}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.drop img{max-height:220px;max-width:100%;border-radius:8px;display:none}
+.drop span{font-weight:700;color:var(--green)}
+.rv small{color:var(--soft);font-weight:400}
+.rv button{font:inherit;font-weight:700;min-height:50px;border:0;border-radius:10px;background:var(--green);color:#fff;cursor:pointer}
+.rv button:disabled{opacity:.6}
+.ok{background:#e3f4e6;color:#0f3b20;border-radius:10px;padding:12px 14px;font-weight:700;margin:0 0 12px}
+.rv .alt{margin:12px 0 0;font-size:15px;color:var(--soft)}
+.hp{position:absolute;left:-9999px}
+</style>
+  <section class="rv" id="review">
+    <h2>Left us a review? Send us a photo of it</h2>
+    <p>Take a screenshot of the review you posted and upload it here. It goes straight to our team.</p>
+    <p class="ok" id="sent" hidden>Thank you. We got your review photo.</p>
+    <form id="rvform" action="https://formsubmit.co/info@ecogreenextrior.com" method="POST" enctype="multipart/form-data">
+      <input type="hidden" name="_subject" value="Review photo from ecogreenextrior.com/locations">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="https://ecogreenextrior.com/locations/?sent=1#review">
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label>Your name<input name="Name" autocomplete="name" required></label>
+      <label>Which office did the job?<select name="Office" required>
+        <option value="">Choose an office</option><option>Philadelphia</option><option>Bala Cynwyd</option><option>Doylestown</option><option>Huntingdon Valley</option><option>Sewell</option><option>Not sure</option></select></label>
+      <label>Where did you post it?<select name="Posted on"><option>Google</option><option>Facebook</option><option>Yelp</option><option>Other</option></select></label>
+      <label>Phone or email <small>(optional)</small><input name="Contact" autocomplete="email"></label>
+      <label class="drop full" for="photo">
+        <img id="prev" alt="Your review photo">
+        <span id="pick">Tap to choose your screenshot</span>
+        <small>JPG or PNG photo, up to 5 MB</small>
+        <input id="photo" type="file" name="Review photo" accept="image/*" required>
+      </label>
+      <label class="full">Anything to add? <small>(optional)</small><textarea name="Note"></textarea></label>
+      <button class="full" type="submit" id="send">Send review photo</button>
+    </form>
+    <p class="alt">Haven't left a review yet? <a href="/review/">Leave one on Google</a>.</p>
+  </section>
+
   <div class="main">
     <div><b>Not sure which office?</b><p>Call the main line and we'll route you. Free written estimates.</p></div>
     <a class="btn call" style="flex:0 1 auto" href="tel:+18884941248">Main line (888) 494-1248</a>

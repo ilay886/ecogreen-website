@@ -40,3 +40,12 @@ document.getElementById('map').innerHTML=`
     <text x="${x+o.lx}" y="${y+o.ly}" text-anchor="${o.an}">${esc(o.city)}</text>
   </a>`}).join('')}`;
 }
+{
+const f=document.getElementById('rvform'),inp=document.getElementById('photo'),img=document.getElementById('prev'),pick=document.getElementById('pick'),btn=document.getElementById('send');
+if(new URLSearchParams(location.search).get('sent')){document.getElementById('sent').hidden=false;}
+inp.addEventListener('change',()=>{const fl=inp.files[0];if(!fl){img.style.display='none';pick.textContent='Tap to choose your screenshot';return;}
+  if(fl.size>5*1024*1024){inp.value='';img.style.display='none';pick.textContent='That photo is over 5 MB. Please choose a smaller one.';return;}
+  const r=new FileReader();r.onload=()=>{img.src=r.result;img.style.display='block';pick.textContent='Change photo';};r.readAsDataURL(fl);});
+window.addEventListener('pageshow',()=>{btn.disabled=false;btn.textContent='Send review photo';});
+f.addEventListener('submit',()=>{btn.disabled=true;btn.textContent='Sending...';});
+}
