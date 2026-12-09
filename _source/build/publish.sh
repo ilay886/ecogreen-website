@@ -14,5 +14,7 @@ N=$(find "$SRC/output" -name index.html | wc -l)
 [ "$N" -gt 500 ] || { echo "Build looks wrong: only $N pages"; exit 1; }
 find "$ROOT" -mindepth 1 -maxdepth 1 ! -name .git ! -name _source -exec rm -rf {} +
 cp -a "$SRC/output/." "$ROOT/"
+# hand-made pages kept outside the build (e.g. /locations/ QR landing page)
+[ -d "$SRC/static" ] && cp -a "$SRC/static/." "$ROOT/"
 rm -rf "$SRC/output"
 echo "Built $N pages into $ROOT"

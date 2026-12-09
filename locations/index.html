@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our Offices | EcoGreen Roofing And Exteriors</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, sturdy, local contractor talking to a homeowner holding a phone.
+   IDEA: the job-site yard sign, scanned, then flipped open to show every branch.
+   PICTURE: a long roof line with five chimneys, one pin per office.
+   COLOUR and TYPE: forest green ground, white cards, leaf-green accent; Archivo.
+   LAYOUT: one column on phones, two-up cards above 720px. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f2,#0d1a12);--ink:light-dark(#122017,#eaf3ec);--soft:light-dark(#4d5e52,#a9bcae);--card:light-dark(#fff,#15281b);--line:light-dark(#dbe5dc,#26402d);--green:#1f6b3a;--leaf:#7cc242;--deep:#0f3b20}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--deep);color:#fff;padding:28px 0 0}
+.hero h1{font-size:clamp(30px,6vw,48px);line-height:1.05;margin:0 0 8px;font-weight:800;text-wrap:balance}
+.hero p{margin:0;color:#cfe3d4;font-size:17px;max-width:34em}
+.hero svg{display:block;width:100%;height:auto;margin-top:20px}
+.brand{font-weight:700;color:var(--leaf);margin:0 0 10px;font-size:15px}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <p class="brand">EcoGreen Roofing And Exteriors</p>
+    <h1>Pick your nearest office</h1>
+    <p>Tap a city to find us on Google Maps, get directions, or call the local team.</p>
+  </div>
+  <svg viewBox="0 0 1000 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="rf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d8a4c"/><stop offset="1" stop-color="#1f6b3a"/></linearGradient>
+      <g id="pin"><path d="M0-34c-11 0-19 8-19 19 0 14 19 33 19 33s19-19 19-33c0-11-8-19-19-19z" fill="#7cc242"/><circle cy="-15" r="7" fill="#0f3b20"/></g>
+    </defs>
+    <path d="M0 170V120L100 60l100 60 100-70 100 70 100-60 100 60 100-70 100 70 100-60 100 60v50z" fill="url(#rf)"/>
+    <path d="M0 120L100 60l100 60 100-70 100 70 100-60 100 60 100-70 100 70 100-60 100 60" fill="none" stroke="#7cc242" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M0 150h1000" stroke="#0f3b20" stroke-opacity=".35" stroke-width="2" stroke-dasharray="14 10"/>
+    <use href="#pin" x="100" y="52"/><use href="#pin" x="300" y="42"/><use href="#pin" x="500" y="52"/><use href="#pin" x="700" y="42"/><use href="#pin" x="900" y="52"/>
+    <rect y="165" width="1000" height="5" fill="var(--bg)"/>
+  </svg>
+</header>
+
+<style>
+.list{display:grid;gap:14px;padding:24px 0 8px}
+@media(min-width:720px){.list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.card h2{margin:0;font-size:24px;line-height:1.1;font-weight:800}
+.st{font-size:14px;color:var(--green);font-weight:700}
+:root[data-theme=dark] .st{color:var(--leaf)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .st{color:var(--leaf)}}
+.addr{color:var(--soft);margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.btn{flex:1 1 140px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 14px;border-radius:10px;font-weight:700;text-decoration:none;white-space:nowrap}
+.btn.map{background:var(--green);color:#fff}
+.btn.call{border:2px solid var(--line);color:var(--ink)}
+.btn:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.btn svg{width:18px;height:18px;flex:none}
+</style>
+<style>
+.mapbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:24px 0 0;display:grid;gap:16px;align-items:center}
+@media(min-width:720px){.mapbox{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.mapbox h2{margin:0 0 6px;font-size:24px;line-height:1.1;font-weight:800}
+.mapbox p{margin:0;color:var(--soft)}
+#map{display:block;width:100%;max-width:460px;height:auto;margin:0 auto}
+#map a{cursor:pointer}#map a:focus-visible circle.ring{stroke:var(--leaf);stroke-width:4}
+#map text{font:700 15px Archivo,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px}
+#map .area{font-weight:500;font-size:13px;fill:var(--soft)}
+</style>
+<main class="wrap">
+  <section class="mapbox" aria-label="Map of our offices">
+    <svg id="map" viewBox="0 0 460 600" role="img" aria-label="Map of EcoGreen offices around Philadelphia"></svg>
+    <div><h2>All 5 offices at a glance</h2><p>Tap a pin to open that office in Google Maps. The map is a simple guide, not to exact scale.</p></div>
+  </section>
+  <div class="list" id="list"></div>
+
+<style>
+.main{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:8px 0 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.main b{font-size:18px}
+.main p{margin:2px 0 0;color:var(--soft);font-size:14px}
+.foot{color:var(--soft);font-size:13px;padding:0 0 32px;margin:0}
+.foot a{font-weight:700}
+</style>
+  <div class="main">
+    <div><b>Not sure which office?</b><p>Call the main line and we'll route you. Free written estimates.</p></div>
+    <a class="btn call" style="flex:0 1 auto" href="tel:+18884941248">Main line (888) 494-1248</a>
+  </div>
+  <p class="foot">PA HIC #PA209178 · NJ HIC #13VH14032800 · <a href="https://ecogreenextrior.com">ecogreenextrior.com</a></p>
+</main>
+
+<script src="/locations/locations.js" defer></script>
+</body>
+</html>

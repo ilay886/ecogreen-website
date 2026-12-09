@@ -12,3 +12,6 @@
 
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
+
+/locations/*
+  X-Robots-Tag: noindex, nofollow
