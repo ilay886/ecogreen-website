@@ -18,3 +18,6 @@
 
 /review/*
   X-Robots-Tag: noindex, nofollow
+
+/_source/*
+  X-Robots-Tag: noindex
