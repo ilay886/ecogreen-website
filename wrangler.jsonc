@@ -2,8 +2,12 @@
   // Cloudflare Workers settings: serve this folder as a static website
   "name": "ecogreen-website",
   "compatibility_date": "2025-09-01",
+  // A tiny script only for the videos: it sends them in pieces, which iPhones need. Everything else is plain files.
+  "main": "video-ranges.js",
   "assets": {
     "directory": "./",
+    "binding": "ASSETS",
+    "run_worker_first": ["/assets/videos/*"],
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   }

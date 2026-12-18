@@ -9,3 +9,4 @@ README.md
 .wrangler
 _source
 _source/*
+video-ranges.js
