@@ -69,6 +69,3 @@ bar.innerHTML='<a class="mbar-call" href="'+href+'" aria-label="Call '+num+'"><s
 document.body.appendChild(bar);document.body.classList.add('has-mbar');
 if(q&&'IntersectionObserver' in window){new IntersectionObserver(function(es){bar.classList.toggle('hide',es[0].isIntersecting);},{threshold:0.1}).observe(q);}
 })();
-
-/* homepage banner video: loops by itself; stays still only for people who turn off motion on their device */
-(function(){var v=document.querySelector('.h2-vid');if(!v)return;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.preload='none';v.pause();}})();
