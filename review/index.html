@@ -30,7 +30,7 @@ a{color:inherit}
   <div class="wrap">
     <p class="brand">EcoGreen Roofing And Exteriors</p>
     <h1>How did we do?</h1>
-    <p>Tap the office that did your roof, siding, gutters or windows to leave a quick Google review. It takes under a minute and really helps our team.</p>
+    <p>Enter your ZIP code or tap the office that did your roof, siding, gutters or windows to leave a quick Google review. It takes under a minute and really helps our team.</p>
   </div>
   <svg viewBox="0 0 1000 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs>
@@ -75,6 +75,30 @@ a{color:inherit}
 .foot a{font-weight:700}
 </style>
 <main class="wrap">
+  <style>
+.zip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 18px;margin:24px 0 0}
+.zip h2{margin:0 0 4px;font-size:24px;line-height:1.1;font-weight:800}
+.zip p{margin:0 0 14px;color:var(--soft)}
+.zip form{display:flex;flex-wrap:wrap;gap:10px}
+.zip input{flex:1 1 160px;min-height:52px;padding:0 16px;border:2px solid var(--line);border-radius:10px;font:600 20px Archivo,system-ui,sans-serif;letter-spacing:.12em;background:var(--bg);color:var(--ink)}
+.zip input:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.zip button{flex:0 1 180px;min-height:52px;border:0;border-radius:10px;background:var(--leaf);color:#0f3b20;font:700 17px Archivo,system-ui,sans-serif;cursor:pointer}
+.zip button:disabled{opacity:.7}
+#zmsg{margin:12px 0 0;font-weight:600;min-height:1.4em}
+#zmsg.err{color:#c0392b}
+#zmsg a{color:var(--green)}
+.zsr{position:absolute;left:-9999px}
+</style>
+  <section class="zip" aria-labelledby="ztitle">
+    <h2 id="ztitle">Find your local office</h2>
+    <p>Enter your ZIP code and we'll take you straight to the right Google review page.</p>
+    <form id="zform" novalidate>
+      <label for="zip" class="zsr">ZIP code</label>
+      <input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="ZIP code">
+      <button id="zgo" type="submit">Continue</button>
+    </form>
+    <p id="zmsg" aria-live="polite"></p>
+  </section>
   <section class="mapbox" aria-label="Map of our offices">
     <svg id="map" viewBox="0 0 460 600" role="img" aria-label="Map of EcoGreen offices around Philadelphia">
   <rect width="460" height="600" rx="12" style="fill:light-dark(#e8f0e6,#10241a)"></rect>
@@ -138,4 +162,5 @@ a{color:inherit}
 
 
 
+<script src="/review/review.js" defer></script>
 </body></html>
