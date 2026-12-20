@@ -70,5 +70,5 @@ document.body.appendChild(bar);document.body.classList.add('has-mbar');
 if(q&&'IntersectionObserver' in window){new IntersectionObserver(function(es){bar.classList.toggle('hide',es[0].isIntersecting);},{threshold:0.1}).observe(q);}
 })();
 
-/* homepage banner video: pause button, and stay still for people who turn off motion */
-(function(){var v=document.querySelector('.h2-vid'),b=document.querySelector('.h2-pause');if(!v||!b)return;function show(){var paused=v.paused;b.setAttribute('aria-label',paused?'Play the video':'Pause the video');b.innerHTML=paused?'<span aria-hidden="true">&#9654;</span>':'<span aria-hidden="true">&#10074;&#10074;</span>';}v.addEventListener('play',show);v.addEventListener('pause',show);if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.preload='none';v.pause();}show();b.addEventListener('click',function(){if(v.paused){var r=v.play();if(r&&r.catch)r.catch(show);}else{v.pause();}});})();
+/* homepage banner video: loops by itself; stays still only for people who turn off motion on their device */
+(function(){var v=document.querySelector('.h2-vid');if(!v)return;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.preload='none';v.pause();}})();
