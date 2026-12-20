@@ -8,10 +8,10 @@ export default {
     headers.set("Accept-Ranges", "bytes");
     const range = request.headers.get("Range");
     const m = range && /^bytes=(\d*)-(\d*)$/.exec(range.trim());
-    if (!m || request.method === "HEAD") return new Response(res.body, { status: 200, headers });
+    if (!m || (m[1] === "" && m[2] === "") || request.method === "HEAD") return new Response(res.body, { status: 200, headers });
     const buf = await res.arrayBuffer();
     const size = buf.byteLength;
-    let start = m[1] === "" ? size - Number(m[2]) : Number(m[1]);
+    let start = m[1] === "" ? Math.max(0, size - Number(m[2])) : Number(m[1]);
     let end = m[1] === "" || m[2] === "" ? size - 1 : Math.min(Number(m[2]), size - 1);
     if (!(start >= 0) || start > end || start >= size) {
       headers.set("Content-Range", `bytes */${size}`);
