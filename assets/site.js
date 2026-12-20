@@ -69,3 +69,6 @@ bar.innerHTML='<a class="mbar-call" href="'+href+'" aria-label="Call '+num+'"><s
 document.body.appendChild(bar);document.body.classList.add('has-mbar');
 if(q&&'IntersectionObserver' in window){new IntersectionObserver(function(es){bar.classList.toggle('hide',es[0].isIntersecting);},{threshold:0.1}).observe(q);}
 })();
+
+/* homepage banner video: pause button, and stay still for people who turn off motion */
+(function(){var v=document.querySelector('.h2-vid'),b=document.querySelector('.h2-pause');if(!v||!b)return;function set(paused){b.setAttribute('aria-pressed',paused?'true':'false');b.setAttribute('aria-label',paused?'Play the video':'Pause the video');b.innerHTML=paused?'<span aria-hidden="true">&#9654;</span>':'<span aria-hidden="true">&#10074;&#10074;</span>';}if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();set(true);}b.addEventListener('click',function(){if(v.paused){v.play();set(false);}else{v.pause();set(true);}});})();
