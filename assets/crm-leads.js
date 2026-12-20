@@ -2,7 +2,7 @@
    1) <div class="crm-lead-form"></div> shows the CRM's own form there (loaded when the visitor gets near it).
    2) The website's own forms keep working as before; a copy of every request with a name and a US phone number also goes to the CRM. */
 (function () {
-  var CRM = 'https://ecogreen-crm.netlify.app', API = 'https://xdaqjsrqcwnbuvyrnacy.supabase.co/functions/v1/lead';
+  var CRM = 'https://ecogreen-crm.pages.dev', API = 'https://xdaqjsrqcwnbuvyrnacy.supabase.co/functions/v1/lead';
 
   /* ---- 1: the CRM form ---- */
   function load(box) {
