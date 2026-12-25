@@ -34,7 +34,7 @@
   }
   function usPhone(v) { var d = String(v).replace(/\D/g, '').replace(/^1(?=\d{10}$)/, ''); return /^[2-9]\d{2}[2-9]\d{6}$/.test(d) ? d : ''; }
   function read(form) {
-    var L = [], trapped = false;
+    var L = [], trapped = false, sms = form.querySelector('input[type=checkbox][name=consent_sms]'); /* text message consent box */
     Array.prototype.forEach.call(form.elements, function (el) {
       var n = el.name || el.id || '', t = (el.type || '').toLowerCase(), v = String(el.value || '').trim();
       if (!n || el.disabled || /^(submit|button|reset|password|file|image)$/.test(t)) return;
@@ -59,7 +59,7 @@
       return /message|comment|detail|note|description/.test(f.k) ? f.v : (/appointment_datetime/.test(f.n) ? 'Appointment' : /^(form_)?fields?[\[_]/i.test(f.l) ? 'Other' : f.l) + ': ' + f.v;
     }).join('\n');
     return { name: name, phone: phone, email: email, address: address, need: need || 'Website request', note: note,
-      page: location.href.split('#')[0].slice(0, 500), ref: (document.referrer || '').slice(0, 300), sms: false };
+      page: location.href.split('#')[0].slice(0, 500), ref: (document.referrer || '').slice(0, 300), sms: !!(sms && sms.checked), smsText: sms && sms.checked ? ((sms.closest('label') || {}).textContent || '').replace(/\s+/g, ' ').trim().slice(0, 900) : '' };
   }
   var last = '';
   document.addEventListener('submit', function (e) {
